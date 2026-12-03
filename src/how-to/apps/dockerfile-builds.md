@@ -90,4 +90,4 @@ The secret is available only during the `RUN` step that mounts it, and its value
 
 If a listed secret has no config variable, AppPack logs a warning and doesn't pass it. With `required=true` the build then fails; without it, the step runs without the secret.
 
-The same Dockerfile works outside AppPack. Locally, pass the secret with `docker build --secret id=NPM_TOKEN,env=NPM_TOKEN .`. In GitHub Actions, use the `secrets` input of `docker/build-push-action`.
+The same Dockerfile works outside AppPack. Locally, pass the secret with `docker build --secret id=NPM_TOKEN,env=NPM_TOKEN .`.

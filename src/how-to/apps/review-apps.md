@@ -54,9 +54,17 @@ S3 Buckets work slightly differently than a standard application. The Pipeline w
 
 ## Handling initial data
 
-Quickly spinning up a Review App is great, but often our apps are useless without some initial data. For this, you can define a "post-deploy" task which can be used to populate data after the Review App is created. This is run just once on initial creation (after the Release task runs) and only for Review Apps. It is defined in your `app.json` file as `scripts.postdeploy`. Likewise, a `scripts.pre-destroy` script can be defined for any cleanup tasks that may be necessary. An `app.json` that defines a post-deploy task might look like this:
+Quickly spinning up a Review App is great, but often our apps are useless without some initial data. For this, you can define a post-deploy command to populate data after the Review App is created. It runs just once on initial creation (after the Release task runs) and only for Review Apps. Define it in `apppack.toml` as [`[review_app].initialize_command`](./apppack_toml.md#initialize_command), or in `app.json` as `scripts.postdeploy`:
 
-!!! example
+=== "apppack.toml"
+
+    ```toml
+    [review_app]
+    initialize_command = "./bin/post_deploy.py"
+    ```
+
+=== "app.json"
+
     ```json
     {
       "scripts": {
@@ -64,6 +72,8 @@ Quickly spinning up a Review App is great, but often our apps are useless withou
       }
     }
     ```
+
+The command isn't run through a shell, so don't rely on `&&`, pipes or `$VAR` expansion. Put multi-step logic in a script and call that instead. Its output shows up under the `postdeploy` process type in `apppack logs`.
 
 !!! note
     Databases and S3 objects will be cleaned up as part of AppPack's destroy process.

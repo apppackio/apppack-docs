@@ -92,21 +92,20 @@ This section is only applicable for review apps. See [Review Apps](review-apps.m
 
 ### `initialize_command`
 
-The command used to perform a one-time initialize a review app. This is the equivalent of `postdeploy` on Heroku.
+A command that runs once when a review app is first created, after the release command. Use it to load initial data. This is the equivalent of the `postdeploy` script in `app.json` or on Heroku.
+
+The command isn't run through a shell, so don't rely on `&&`, pipes or `$VAR` expansion. Put multi-step logic in a script and call that instead.
 
 * Type: `string`
 * Values: A command, e.g. `"python manage.py load_initial_data"`
 * Default: `""`
 * Required: No
 
-### `pre_destroy_command`
-
-The command used to perform a one-time cleanup before destroying a review app. This is the equivalent of `pr-predestroy` on Heroku.
-
-* Type: `string`
-* Values: A command, e.g. `"python manage.py teardown_review_app"`
-* Default: `""`
-* Required: No
+!!! example
+    ```toml
+    [review_app]
+    initialize_command = "./bin/post_deploy.sh"
+    ```
 
 ## `[services.<name>]`
 
@@ -138,8 +137,7 @@ The command used to run the service.
 * `scheduler` runs the commands configured with `apppack scheduled-tasks`.
 * `shell` is the one-off task started by `apppack ps exec`, `apppack db shell`, and similar interactive shell commands.
 * `postdeploy` runs `[review_app].initialize_command` on a new review app.
-* `pr-predestroy` runs `[review_app].pre_destroy_command` before a review app is destroyed.
 
-None of these 5 are backed by a long-running ECS service, each gets its own ECS task definition registered fresh whenever it runs, so `apppack ps` won't list one until it's actually running. `apppack ps resize` works on all 5 ahead of time regardless, the CPU/memory you set is stored and applied the next time that process type runs.
+None of these 4 are backed by a long-running ECS service, each gets its own ECS task definition registered fresh whenever it runs, so `apppack ps` won't list one until it's actually running. `apppack ps resize` works on all 4 ahead of time regardless, the CPU/memory you set is stored and applied the next time that process type runs.
 
 The `[test]` command isn't a process type at all. It runs inside the build container as part of the build itself, not as a separate ECS task, so it never shows up in `apppack ps`.

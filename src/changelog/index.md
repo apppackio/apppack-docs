@@ -8,6 +8,18 @@ toc_flat: true
 
 This page aggregates changelogs from all AppPack repositories, showing the most recent changes first.
 
+## [dashboard v1.6.1](versions/dashboard-v1.6.1.md)
+
+[dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }
+
+**Release date:** 2026-12-07
+
+### Fixed
+
+- Users with an unverified email no longer get stuck in a login redirect loop; they see the verify-email page again
+
+---
+
 ## [cli v4.9.0](versions/cli-v4.9.0.md)
 
 [cli](tags.md#tag:cli){ .md-tag .md-tag-icon .md-tag--cli }

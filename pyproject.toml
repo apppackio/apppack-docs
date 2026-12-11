@@ -53,12 +53,12 @@ url = "https://github.com/apppackio/apppack-backend"
 changelog_path = "formations/CHANGELOG.md"
 public = false
 
-# [[tool.changelog.repositories]]
-# name = "apppack-backend"
-# alias = "control-plane"
-# url = "https://github.com/apppackio/apppack-backend"
-# changelog_path = "orchestrator/CHANGELOG.md"
-# public = false
+[[tool.changelog.repositories]]
+name = "apppack-backend"
+alias = "control-plane"
+url = "https://github.com/apppackio/apppack-backend"
+changelog_path = "orchestrator/CHANGELOG.md"
+public = false
 
 [[tool.changelog.repositories]]
 name = "apppack-web"

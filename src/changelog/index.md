@@ -20,6 +20,23 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 
 ---
 
+## [control-plane v5.0.0](versions/control-plane-v5.0.0.md)
+
+[control-plane](tags.md#tag:control-plane){ .md-tag .md-tag-icon .md-tag--control-plane }
+
+**Release date:** 2026-12-10
+
+### Fixed
+
+- Deploying an autoscaled app no longer reduces its process count to the minimum.
+- Fixed GitHub deployment status updates failing for some apps.
+- Review app `pre_destroy_command` settings are now recognized and kept in sync
+    with your latest code and config.
+- Review apps can start without an `apppack.toml` or `app.json` file.
+- Fixed deployment failures with newer app templates.
+
+---
+
 ## [dashboard v1.6.2](versions/dashboard-v1.6.2.md)
 
 [dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }

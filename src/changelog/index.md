@@ -8,6 +8,18 @@ toc_flat: true
 
 This page aggregates changelogs from all AppPack repositories, showing the most recent changes first.
 
+## [dashboard v1.6.2](versions/dashboard-v1.6.2.md)
+
+[dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }
+
+**Release date:** 2026-12-10
+
+### Changed
+
+- Builds page: the deploy confirmation names the branch it builds from
+
+---
+
 ## [cli v4.10.0](versions/cli-v4.10.0.md)
 
 [cli](tags.md#tag:cli){ .md-tag .md-tag-icon .md-tag--cli }

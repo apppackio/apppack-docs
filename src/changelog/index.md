@@ -8,6 +8,18 @@ toc_flat: true
 
 This page aggregates changelogs from all AppPack repositories, showing the most recent changes first.
 
+## [cli v4.10.1](versions/cli-v4.10.1.md)
+
+[cli](tags.md#tag:cli){ .md-tag .md-tag-icon .md-tag--cli }
+
+**Release date:** 2026-12-10
+
+### Fixed
+
+- **Review app pre-destroy commands now run.** Your `pre_destroy_command` runs before a review app is removed, including when its pull request closes. Requires `apppack upgrade pipeline <pipeline>`.
+
+---
+
 ## [dashboard v1.6.2](versions/dashboard-v1.6.2.md)
 
 [dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }

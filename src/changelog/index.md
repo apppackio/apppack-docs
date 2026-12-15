@@ -8,6 +8,21 @@ toc_flat: true
 
 This page aggregates changelogs from all AppPack repositories, showing the most recent changes first.
 
+## [stacks v5.19.1](versions/stacks-v5.19.1.md)
+
+[stacks](tags.md#tag:stacks){ .md-tag .md-tag-icon .md-tag--stacks }
+
+**Release date:** 2026-12-14
+
+### Fixed
+
+- **Review app pre-destroy commands now run.** Your `pre_destroy_command` runs
+    before a review app is removed, including when its pull request closes.
+    Requires the latest CLI, `apppack upgrade pipeline <pipeline>`, and newly
+    created review apps.
+
+---
+
 ## [cli v4.10.1](versions/cli-v4.10.1.md)
 
 [cli](tags.md#tag:cli){ .md-tag .md-tag-icon .md-tag--cli }

@@ -54,16 +54,19 @@ S3 Buckets work slightly differently than a standard application. The Pipeline w
 
 ## Handling initial data
 
-Quickly spinning up a Review App is great, but often our apps are useless without some initial data. For this, you can define a "post-deploy" task which can be used to populate data after the Review App is created. This is run just once on initial creation (after the Release task runs) and only for Review Apps. It is defined in your `app.json` file as `scripts.postdeploy`. Likewise, a `scripts.pre-destroy` script can be defined for any cleanup tasks that may be necessary. An `app.json` that defines a post-deploy task might look like this:
+Quickly spinning up a Review App is great, but often our apps are useless without some initial data. For this, you can define a "post-deploy" task which can be used to populate data after the Review App is created. This is run just once on initial creation (after the Release task runs) and only for Review Apps. It is defined in your `app.json` file as `scripts.postdeploy`. Likewise, a `scripts.pr-predestroy` script can be defined for any cleanup tasks that may be necessary. It runs before the Review App's database and other resources are deleted. An `app.json` that defines both might look like this:
 
 !!! example
     ```json
     {
       "scripts": {
-        "postdeploy": "./bin/post_deploy.py"
+        "postdeploy": "./bin/post_deploy.py",
+        "pr-predestroy": "./bin/pre_destroy.py"
       }
     }
     ```
+
+If your app uses [`apppack.toml`](apppack_toml.md), set these with [`initialize_command`](apppack_toml.md#initialize_command) and [`pre_destroy_command`](apppack_toml.md#pre_destroy_command) under `[review_app]` instead. `app.json` is ignored when `apppack.toml` exists.
 
 !!! note
     Databases and S3 objects will be cleaned up as part of AppPack's destroy process.

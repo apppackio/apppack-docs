@@ -140,6 +140,6 @@ The command used to run the service.
 * `postdeploy` runs `[review_app].initialize_command` on a new review app.
 * `pr-predestroy` runs `[review_app].pre_destroy_command` before a review app is destroyed.
 
-None of these 5 are backed by a long-running ECS service, each gets its own ECS task definition registered fresh whenever it runs, so `apppack ps` won't list one until it's actually running. `apppack ps resize` works on all 5 ahead of time regardless, the CPU/memory you set is stored and applied the next time that process type runs.
+None of these 5 are backed by a long-running ECS service, so `apppack ps` won't list one until it's actually running. Each gets its own ECS task definition, registered fresh whenever it runs. The exception is `pr-predestroy`, whose task definition is registered on every Review App deploy so it's ready when the Review App is destroyed. `apppack ps resize` works on all 5 ahead of time regardless, the CPU/memory you set is stored and applied the next time that process type runs.
 
 The `[test]` command isn't a process type at all. It runs inside the build container as part of the build itself, not as a separate ECS task, so it never shows up in `apppack ps`.

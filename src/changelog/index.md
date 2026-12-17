@@ -8,6 +8,22 @@ toc_flat: true
 
 This page aggregates changelogs from all AppPack repositories, showing the most recent changes first.
 
+## [dashboard v1.8.0](versions/dashboard-v1.8.0.md)
+
+[dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }
+
+**Release date:** 2026-12-17
+
+### Added
+
+- Estimated cost: Aurora Serverless v2 instances are priced as a min–max range from the cluster's ACU limits (standard and I/O-Optimized rates), including clusters that mix provisioned and serverless instances
+
+### Changed
+
+- Estimated cost: the section is collapsed by default, with the monthly total (or range) on the header line. A short "excludes database and Redis" hint stays visible when those costs need a stack upgrade. The open/closed choice is remembered in the browser
+
+---
+
 ## [dashboard v1.7.0](versions/dashboard-v1.7.0.md)
 
 [dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }

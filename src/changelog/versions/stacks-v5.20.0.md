@@ -9,12 +9,12 @@ tags: [stacks]
 
 ## Added
 
-- `Architecture` parameter on app and pipeline stacks (`x86_64` default, `arm64`). With `arm64`, builds run on ARM CodeBuild and Fargate tasks run on ARM64. `arm64` requires Fargate.
+- **arm64 (Graviton) apps.** App and pipeline stacks have a new `Architecture` parameter (`x86_64` by default, or `arm64`). With `arm64`, your builds and containers run on AWS Graviton. `arm64` requires Fargate.
 
 ## Changed
 
-- SOCI index generator updated to v0.2.0, which builds the index for the image's own platform, so multi-arch and arm64 images get the right index.
-- Database shell (dbutils) tasks are pinned to `X86_64`, since that image is amd64-only.
+- Faster app starts now work for arm64 and multi-architecture images too.
+- `apppack db shell`, `db dump` and `db load` keep running on x86, even for arm64 apps.
 
 ---
 

@@ -16,12 +16,25 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 
 ### Added
 
-- `Architecture` parameter on app and pipeline stacks (`x86_64` default, `arm64`). With `arm64`, builds run on ARM CodeBuild and Fargate tasks run on ARM64. `arm64` requires Fargate.
+- **arm64 (Graviton) apps.** App and pipeline stacks have a new `Architecture` parameter (`x86_64` by default, or `arm64`). With `arm64`, your builds and containers run on AWS Graviton. `arm64` requires Fargate.
 
 ### Changed
 
-- SOCI index generator updated to v0.2.0, which builds the index for the image's own platform, so multi-arch and arm64 images get the right index.
-- Database shell (dbutils) tasks are pinned to `X86_64`, since that image is amd64-only.
+- Faster app starts now work for arm64 and multi-architecture images too.
+- `apppack db shell`, `db dump` and `db load` keep running on x86, even for arm64 apps.
+
+---
+
+## [dashboard v1.8.1](versions/dashboard-v1.8.1.md)
+
+[dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }
+
+**Release date:** 2026-12-17
+
+### Fixed
+
+- Estimated cost in us-east-1: the load balancer was priced at about $4/month instead of about $16, and Redis, RDS storage and Multi-AZ database prices were missing
+- Scaling events in the activity feed now have an icon
 
 ---
 
@@ -49,7 +62,7 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 
 ### Fixed
 
-- Added `bash` to the image. ARM CodeBuild needs it to start the build (`fork/exec /bin/bash: no such file or directory`).
+- arm64 builds no longer fail before they start.
 
 ---
 
@@ -62,13 +75,10 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 ### Added
 
 - App overview: an "Estimated cost" section below Add-ons with the monthly AWS list price of the app's processes and the shared database, Redis and load balancer. Apps whose stack hasn't been upgraded yet get a callout that database and Redis costs are missing, with the upgrade command
-- Storybook for developing components in isolation (`npm run storybook`, or `just storybook`)
-- `justfile` with recipes for local development (`just dev` starts the dev server on port 8080)
 
 ### Fixed
 
 - Add-ons show the database and Redis names for the newer settings shape
-- `npm run stop` now stops the dev server on port 8080 instead of the unused port 5173
 
 ---
 
@@ -80,13 +90,8 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 
 ### Added
 
-- The image is published for both `linux/amd64` and `linux/arm64`.
+- Builds can run on arm64 (Graviton) as well as x86.
 - Buildpack builds on arm64 stop early with a clear message when the builder has no arm64 image (e.g. `heroku/builder:22`; use `heroku-24`).
-- The SOCI index generator is told which platform was built.
-
-### Changed
-
-- Releases publish to `:builder-canary`. `:builder` is moved separately by the Promote workflow, after testing.
 
 ---
 

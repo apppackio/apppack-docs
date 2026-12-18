@@ -9,7 +9,7 @@ tags: [ci-builder]
 
 ## Fixed
 
-- Added `bash` to the image. ARM CodeBuild needs it to start the build (`fork/exec /bin/bash: no such file or directory`).
+- arm64 builds no longer fail before they start.
 
 ---
 

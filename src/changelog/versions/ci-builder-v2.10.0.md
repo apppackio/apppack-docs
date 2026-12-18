@@ -9,13 +9,8 @@ tags: [ci-builder]
 
 ## Added
 
-- The image is published for both `linux/amd64` and `linux/arm64`.
+- Builds can run on arm64 (Graviton) as well as x86.
 - Buildpack builds on arm64 stop early with a clear message when the builder has no arm64 image (e.g. `heroku/builder:22`; use `heroku-24`).
-- The SOCI index generator is told which platform was built.
-
-## Changed
-
-- Releases publish to `:builder-canary`. `:builder` is moved separately by the Promote workflow, after testing.
 
 ---
 

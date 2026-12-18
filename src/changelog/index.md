@@ -16,12 +16,13 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 
 ### Added
 
-- **arm64 (Graviton) apps.** App and pipeline stacks have a new `Architecture` parameter (`x86_64` by default, or `arm64`). With `arm64`, your builds and containers run on AWS Graviton. `arm64` requires Fargate.
+- **Run your apps on AWS Graviton.** Apps can now run on arm64 (Graviton) processors instead of x86. Builds run on Graviton too, so your image is built natively for the processor it runs on.
+
+    To switch an app, run `apppack upgrade app <app>`, set the `Architecture` parameter on its CloudFormation stack to `arm64`, then start a new build. Pipelines have the same parameter, and their review apps follow it. Graviton requires Fargate, and your app's dependencies need to support arm64. For buildpack apps that means `heroku/builder:24`. For Dockerfile apps it means a base image published for arm64, which most official images are.
 
 ### Changed
 
-- Faster app starts now work for arm64 and multi-architecture images too.
-- `apppack db shell`, `db dump` and `db load` keep running on x86, even for arm64 apps.
+- Faster app starts work on Graviton too.
 
 ---
 

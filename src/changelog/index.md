@@ -8,6 +8,23 @@ toc_flat: true
 
 This page aggregates changelogs from all AppPack repositories, showing the most recent changes first.
 
+## [stacks v5.20.0](versions/stacks-v5.20.0.md)
+
+[stacks](tags.md#tag:stacks){ .md-tag .md-tag-icon .md-tag--stacks }
+
+**Release date:** 2026-12-17
+
+### Added
+
+- `Architecture` parameter on app and pipeline stacks (`x86_64` default, `arm64`). With `arm64`, builds run on ARM CodeBuild and Fargate tasks run on ARM64. `arm64` requires Fargate.
+
+### Changed
+
+- SOCI index generator updated to v0.2.0, which builds the index for the image's own platform, so multi-arch and arm64 images get the right index.
+- Database shell (dbutils) tasks are pinned to `X86_64`, since that image is amd64-only.
+
+---
+
 ## [dashboard v1.8.0](versions/dashboard-v1.8.0.md)
 
 [dashboard](tags.md#tag:dashboard){ .md-tag .md-tag-icon .md-tag--dashboard }
@@ -21,6 +38,18 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 ### Changed
 
 - Estimated cost: the section is collapsed by default, with the monthly total (or range) on the header line. A short "excludes database and Redis" hint stays visible when those costs need a stack upgrade. The open/closed choice is remembered in the browser
+
+---
+
+## [ci-builder v2.10.1](versions/ci-builder-v2.10.1.md)
+
+[ci-builder](tags.md#tag:ci-builder){ .md-tag .md-tag-icon .md-tag--ci-builder }
+
+**Release date:** 2026-12-16
+
+### Fixed
+
+- Added `bash` to the image. ARM CodeBuild needs it to start the build (`fork/exec /bin/bash: no such file or directory`).
 
 ---
 
@@ -40,6 +69,24 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 
 - Add-ons show the database and Redis names for the newer settings shape
 - `npm run stop` now stops the dev server on port 8080 instead of the unused port 5173
+
+---
+
+## [ci-builder v2.10.0](versions/ci-builder-v2.10.0.md)
+
+[ci-builder](tags.md#tag:ci-builder){ .md-tag .md-tag-icon .md-tag--ci-builder }
+
+**Release date:** 2026-12-15
+
+### Added
+
+- The image is published for both `linux/amd64` and `linux/arm64`.
+- Buildpack builds on arm64 stop early with a clear message when the builder has no arm64 image (e.g. `heroku/builder:22`; use `heroku-24`).
+- The SOCI index generator is told which platform was built.
+
+### Changed
+
+- Releases publish to `:builder-canary`. `:builder` is moved separately by the Promote workflow, after testing.
 
 ---
 

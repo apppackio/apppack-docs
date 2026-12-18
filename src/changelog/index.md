@@ -20,10 +20,6 @@ This page aggregates changelogs from all AppPack repositories, showing the most 
 
     To switch an app, run `apppack upgrade app <app>`, set the `Architecture` parameter on its CloudFormation stack to `arm64`, then start a new build. Pipelines have the same parameter, and their review apps follow it. Graviton requires Fargate, and your app's dependencies need to support arm64. For buildpack apps that means `heroku/builder:24`. For Dockerfile apps it means a base image published for arm64, which most official images are.
 
-### Changed
-
-- Faster app starts work on Graviton too.
-
 ---
 
 ## [dashboard v1.8.1](versions/dashboard-v1.8.1.md)

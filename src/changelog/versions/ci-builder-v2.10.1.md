@@ -9,7 +9,7 @@ tags: [ci-builder]
 
 ## Fixed
 
-- arm64 builds no longer fail before they start.
+- Fixed Graviton builds failing before they started.
 
 ---
 
